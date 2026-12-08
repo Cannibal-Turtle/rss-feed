@@ -4,7 +4,23 @@
     <title>Aggregated Comments Feed</title>
     <link>https://github.com/Cannibal-Turtle</link>
     <description>Aggregated RSS feed for comments across hosting sites.</description>
-    <lastBuildDate>Tue, 08 Dec 2026 02:31:16 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 03:01:14 +0000</lastBuildDate>
+    <item>
+      <title>Quick Transmigration: The Villain Is Too Pampered and Alluring</title>
+      <chapter>Chapter 37</chapter>
+      <link>https://www.mistminthaven.com/novels/quick-transmigration-the-villain-is-too-pampered-and-alluring/arc-1-the-heiress-will-not-be-a-cannon-fodder-chapter-37</link>
+      <dc:creator><![CDATA[Firenta]]></dc:creator>
+      <description><![CDATA[Sticker comment]]></description>
+      <commentImage url="https://cdn.discordapp.com/emojis/1514344183475732520.webp?size=128&amp;quality=lossless"/>
+      <translator>CannibalTurtle</translator>
+      <short_code>TVITPA</short_code>
+      <featuredImage url="https://i.imgur.com/iqZDcKV.jpeg"/>
+      <host>Mistmint Haven</host>
+      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
+      <category>SFW</category>
+      <pubDate>Tue, 08 Dec 2026 02:46:51 +0000</pubDate>
+      <guid isPermaLink="false">94c1f469-70a7-4858-b52e-5be92052df03</guid>
+    </item>
     <item>
       <title>Quick Transmigration: The Villain Is Too Pampered and Alluring</title>
       <chapter>Chapter 758</chapter>
@@ -145,22 +161,6 @@
       <category>SFW</category>
       <pubDate>Fri, 04 Dec 2026 04:18:16 +0000</pubDate>
       <guid isPermaLink="false">4182c0aa-3dd4-4126-8bf9-73b9b89a8ee3</guid>
-    </item>
-    <item>
-      <title>Quick Transmigration: The Villain Is Too Pampered and Alluring</title>
-      <chapter>Chapter 33</chapter>
-      <link>https://www.mistminthaven.com/novels/quick-transmigration-the-villain-is-too-pampered-and-alluring/arc-1-the-heiress-will-not-be-a-cannon-fodder-chapter-33</link>
-      <dc:creator><![CDATA[Firenta]]></dc:creator>
-      <description><![CDATA[Sticker comment]]></description>
-      <commentImage url="https://cdn.discordapp.com/emojis/1514344183475732520.webp?size=128&amp;quality=lossless"/>
-      <translator>CannibalTurtle</translator>
-      <short_code>TVITPA</short_code>
-      <featuredImage url="https://i.imgur.com/iqZDcKV.jpeg"/>
-      <host>Mistmint Haven</host>
-      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
-      <category>SFW</category>
-      <pubDate>Thu, 03 Dec 2026 05:51:51 +0000</pubDate>
-      <guid isPermaLink="false">48655872-0a8e-4104-8953-6550fb976631</guid>
     </item>
   </channel>
 </rss>
