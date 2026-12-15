@@ -4,7 +4,23 @@
     <title>Aggregated Comments Feed</title>
     <link>https://github.com/Cannibal-Turtle</link>
     <description>Aggregated RSS feed for comments across hosting sites.</description>
-    <lastBuildDate>Tue, 15 Dec 2026 06:30:56 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 07:00:42 +0000</lastBuildDate>
+    <item>
+      <title>Quick Transmigration: The Villain Is Too Pampered and Alluring</title>
+      <chapter>Homepage</chapter>
+      <link>https://www.mistminthaven.com/novels/quick-transmigration-the-villain-is-too-pampered-and-alluring</link>
+      <dc:creator><![CDATA[meito]]></dc:creator>
+      <description><![CDATA[Sticker comment]]></description>
+      <commentImage url="https://cdn.discordapp.com/emojis/1514344180418084924.webp?size=128&amp;quality=lossless"/>
+      <translator>CannibalTurtle</translator>
+      <short_code>TVITPA</short_code>
+      <featuredImage url="https://i.imgur.com/iqZDcKV.jpeg"/>
+      <host>Mistmint Haven</host>
+      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
+      <category>SFW</category>
+      <pubDate>Tue, 15 Dec 2026 06:42:53 +0000</pubDate>
+      <guid isPermaLink="false">d6d886de-bd48-4aa3-8898-e643eb30e1cf</guid>
+    </item>
     <item>
       <title>Whose Simping Male Supporting Character Is Being Held and Kissed by the Male Lead?</title>
       <chapter>Chapter 80</chapter>
@@ -146,22 +162,6 @@
       <category>SFW</category>
       <pubDate>Mon, 14 Dec 2026 07:24:58 +0000</pubDate>
       <guid isPermaLink="false">c367b93d-0ef6-4563-b036-0e3dba2f249e</guid>
-    </item>
-    <item>
-      <title>[Quick Transmigration] The Delicate Little Beauty Keeps Getting Caught</title>
-      <chapter>Chapter 5</chapter>
-      <link>https://www.mistminthaven.com/novels/quick-transmigration-the-delicate-little-beauty-keeps-getting-caught/arc-1-tycoon-boss-gong-pure-little-male-servant-shou-chapter-5</link>
-      <dc:creator><![CDATA[meito]]></dc:creator>
-      <description><![CDATA[The description of anatomy is a bit weird but I'll turn off my brain for now]]></description>
-      <commentImage url="https://cdn.discordapp.com/emojis/1514344178207952946.webp?size=128&amp;quality=lossless"/>
-      <translator>CannibalTurtle</translator>
-      <short_code>TDLBKGC</short_code>
-      <featuredImage url="https://i.imgur.com/vqvVVz9.png"/>
-      <host>Mistmint Haven</host>
-      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
-      <category>SFW</category>
-      <pubDate>Mon, 14 Dec 2026 04:56:40 +0000</pubDate>
-      <guid isPermaLink="false">638fc57a-0d5f-46eb-9ad5-e57377d7a8b7</guid>
     </item>
   </channel>
 </rss>
