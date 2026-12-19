@@ -4,7 +4,22 @@
     <title>Aggregated Comments Feed</title>
     <link>https://github.com/Cannibal-Turtle</link>
     <description>Aggregated RSS feed for comments across hosting sites.</description>
-    <lastBuildDate>Sat, 19 Dec 2026 12:00:44 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 12:30:45 +0000</lastBuildDate>
+    <item>
+      <title>Quick Transmigration: The Villain Is Too Pampered and Alluring</title>
+      <chapter>Chapter 736</chapter>
+      <link>https://www.mistminthaven.com/novels/quick-transmigration-the-villain-is-too-pampered-and-alluring/arc-18-the-daoist-master-is-a-drama-queen-chapter-736</link>
+      <dc:creator><![CDATA[Idiotdevil]]></dc:creator>
+      <description><![CDATA[I love A'Qian thoughts... So cute 🥰]]></description>
+      <translator>CannibalTurtle</translator>
+      <short_code>TVITPA</short_code>
+      <featuredImage url="https://i.imgur.com/iqZDcKV.jpeg"/>
+      <host>Mistmint Haven</host>
+      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
+      <category>SFW</category>
+      <pubDate>Sat, 19 Dec 2026 12:15:26 +0000</pubDate>
+      <guid isPermaLink="false">957ef49e-6a1c-4a0c-85e0-4ee0f07317fa</guid>
+    </item>
     <item>
       <title>Quick Transmigration: The Villain Is Too Pampered and Alluring</title>
       <chapter>Chapter 730</chapter>
@@ -145,22 +160,6 @@
       <category>SFW</category>
       <pubDate>Thu, 17 Dec 2026 07:22:34 +0000</pubDate>
       <guid isPermaLink="false">59e0b5f4-308f-40e1-9d72-cbdd8abadbd5</guid>
-    </item>
-    <item>
-      <title>Quick Transmigration: The Villain Is Too Pampered and Alluring</title>
-      <chapter>Chapter 768</chapter>
-      <link>https://www.mistminthaven.com/novels/quick-transmigration-the-villain-is-too-pampered-and-alluring/arc-19-the-abducted-educated-youth-chapter-768</link>
-      <dc:creator><![CDATA[JIYA]]></dc:creator>
-      <description><![CDATA[Sticker comment]]></description>
-      <commentImage url="https://cdn.discordapp.com/emojis/1514344190371430562.webp?size=128&amp;quality=lossless"/>
-      <translator>CannibalTurtle</translator>
-      <short_code>TVITPA</short_code>
-      <featuredImage url="https://i.imgur.com/iqZDcKV.jpeg"/>
-      <host>Mistmint Haven</host>
-      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
-      <category>SFW</category>
-      <pubDate>Thu, 17 Dec 2026 06:25:31 +0000</pubDate>
-      <guid isPermaLink="false">31a00e1e-44a5-4e4a-96ad-3e7f6e7df653</guid>
     </item>
   </channel>
 </rss>
