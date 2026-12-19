@@ -4,7 +4,22 @@
     <title>Aggregated Comments Feed</title>
     <link>https://github.com/Cannibal-Turtle</link>
     <description>Aggregated RSS feed for comments across hosting sites.</description>
-    <lastBuildDate>Sat, 19 Dec 2026 10:00:39 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 10:30:44 +0000</lastBuildDate>
+    <item>
+      <title>Quick Transmigration: The Villain Is Too Pampered and Alluring</title>
+      <chapter>Chapter 713</chapter>
+      <link>https://www.mistminthaven.com/novels/quick-transmigration-the-villain-is-too-pampered-and-alluring/arc-17-white-clothed-devil-in-the-apocalypse-chapter-713</link>
+      <dc:creator><![CDATA[Idiotdevil]]></dc:creator>
+      <description><![CDATA[Translator notes are another kind of entertainment. It's like a present within a present 🎁 great work]]></description>
+      <translator>CannibalTurtle</translator>
+      <short_code>TVITPA</short_code>
+      <featuredImage url="https://i.imgur.com/iqZDcKV.jpeg"/>
+      <host>Mistmint Haven</host>
+      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
+      <category>SFW</category>
+      <pubDate>Sat, 19 Dec 2026 10:06:59 +0000</pubDate>
+      <guid isPermaLink="false">c84f3617-3472-45b3-a05d-69ac3f3709f1</guid>
+    </item>
     <item>
       <title>Quick Transmigration: The Villain Is Too Pampered and Alluring</title>
       <chapter>Chapter 46</chapter>
@@ -147,22 +162,6 @@
       <category>SFW</category>
       <pubDate>Thu, 17 Dec 2026 02:33:25 +0000</pubDate>
       <guid isPermaLink="false">d2c7dca6-2e2d-4777-adc8-0710c05b3a6e</guid>
-    </item>
-    <item>
-      <title>[Quick Transmigration] The Delicate Little Beauty Keeps Getting Caught</title>
-      <chapter>Chapter 99</chapter>
-      <link>https://www.mistminthaven.com/novels/quick-transmigration-the-delicate-little-beauty-keeps-getting-caught/arc-3-brutal-evil-dragon-gong-crossdressing-princess-shou-chapter-99</link>
-      <dc:creator><![CDATA[Lilith_077]]></dc:creator>
-      <description><![CDATA[Sticker comment]]></description>
-      <commentImage url="https://cdn.discordapp.com/emojis/1514344183475732520.webp?size=128&amp;quality=lossless"/>
-      <translator>CannibalTurtle</translator>
-      <short_code>TDLBKGC</short_code>
-      <featuredImage url="https://i.imgur.com/vqvVVz9.png"/>
-      <host>Mistmint Haven</host>
-      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
-      <category>SFW</category>
-      <pubDate>Wed, 16 Dec 2026 16:53:22 +0000</pubDate>
-      <guid isPermaLink="false">2c1ba0c6-33cb-489b-8721-d8af36318c02</guid>
     </item>
   </channel>
 </rss>
