@@ -4,7 +4,22 @@
     <title>Aggregated Comments Feed</title>
     <link>https://github.com/Cannibal-Turtle</link>
     <description>Aggregated RSS feed for comments across hosting sites.</description>
-    <lastBuildDate>Sun, 27 Dec 2026 15:30:47 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 16:01:01 +0000</lastBuildDate>
+    <item>
+      <title>[Quick Transmigration] The Delicate Little Beauty Keeps Getting Caught</title>
+      <chapter>Chapter 177</chapter>
+      <link>https://www.mistminthaven.com/novels/quick-transmigration-the-delicate-little-beauty-keeps-getting-caught/arc-5-demon-venerable-gong-transformed-immortal-medicine-shou-chapter-177</link>
+      <dc:creator><![CDATA[OlivesGarden]]></dc:creator>
+      <description><![CDATA[:shirone_pop:]]></description>
+      <translator>CannibalTurtle</translator>
+      <short_code>TDLBKGC</short_code>
+      <featuredImage url="https://i.imgur.com/vqvVVz9.png"/>
+      <host>Mistmint Haven</host>
+      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
+      <category>SFW</category>
+      <pubDate>Sun, 27 Dec 2026 15:47:58 +0000</pubDate>
+      <guid isPermaLink="false">d96eaded-1c1b-4bd9-998c-6cbcdf1dc21a</guid>
+    </item>
     <item>
       <title>Quick Transmigration: The Villain Is Too Pampered and Alluring</title>
       <chapter>Chapter 50</chapter>
@@ -143,21 +158,6 @@
       <category>SFW</category>
       <pubDate>Mon, 21 Dec 2026 16:15:15 +0000</pubDate>
       <guid isPermaLink="false">cf302c91-7ea9-4dd4-bd29-baa29e0ca33b</guid>
-    </item>
-    <item>
-      <title>[Quick Transmigration] The Delicate Little Beauty Keeps Getting Caught</title>
-      <chapter>Chapter 5</chapter>
-      <link>https://www.mistminthaven.com/novels/quick-transmigration-the-delicate-little-beauty-keeps-getting-caught/arc-1-tycoon-boss-gong-pure-little-male-servant-shou-chapter-5</link>
-      <dc:creator><![CDATA[fionalovesbl]]></dc:creator>
-      <description><![CDATA[:shirone_dizzy:]]></description>
-      <translator>CannibalTurtle</translator>
-      <short_code>TDLBKGC</short_code>
-      <featuredImage url="https://i.imgur.com/vqvVVz9.png"/>
-      <host>Mistmint Haven</host>
-      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
-      <category>SFW</category>
-      <pubDate>Mon, 21 Dec 2026 15:03:31 +0000</pubDate>
-      <guid isPermaLink="false">7edcb838-6553-4137-9df7-38e89199a021</guid>
     </item>
   </channel>
 </rss>
