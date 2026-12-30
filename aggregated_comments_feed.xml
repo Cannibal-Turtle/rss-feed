@@ -4,7 +4,23 @@
     <title>Aggregated Comments Feed</title>
     <link>https://github.com/Cannibal-Turtle</link>
     <description>Aggregated RSS feed for comments across hosting sites.</description>
-    <lastBuildDate>Wed, 30 Dec 2026 11:31:03 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:01:12 +0000</lastBuildDate>
+    <item>
+      <title>Whose Simping Male Supporting Character Is Being Held and Kissed by the Male Lead?</title>
+      <chapter>Chapter 1</chapter>
+      <link>https://www.mistminthaven.com/novels/whose-simping-male-supporting-character-is-being-held-and-kissed-by-the-male-lead/chapter-1</link>
+      <dc:creator><![CDATA[Oracle2030]]></dc:creator>
+      <description><![CDATA[Sticker comment]]></description>
+      <commentImage url="https://cdn.discordapp.com/emojis/1514344183475732520.webp?size=128&amp;quality=lossless"/>
+      <translator>CannibalTurtle</translator>
+      <short_code>WSMSC</short_code>
+      <featuredImage url="https://i.imgur.com/BVyD5c9.jpeg"/>
+      <host>Mistmint Haven</host>
+      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
+      <category>SFW</category>
+      <pubDate>Wed, 30 Dec 2026 11:49:24 +0000</pubDate>
+      <guid isPermaLink="false">5f0463e5-bbbf-49b2-b33e-5139f5a8bae8</guid>
+    </item>
     <item>
       <title>Whose Simping Male Supporting Character Is Being Held and Kissed by the Male Lead?</title>
       <chapter>Chapter 84</chapter>
@@ -142,21 +158,6 @@
       <category>SFW</category>
       <pubDate>Sun, 27 Dec 2026 13:43:44 +0000</pubDate>
       <guid isPermaLink="false">942173c5-e0b2-4b02-b921-8b183992b8b5</guid>
-    </item>
-    <item>
-      <title>Entering the Cage</title>
-      <chapter>Chapter 24</chapter>
-      <link>https://www.mistminthaven.com/novels/entering-the-cage/chapter-24</link>
-      <dc:creator><![CDATA[user_hyuzer]]></dc:creator>
-      <description><![CDATA[It’s a real pity that the main character will be in a romantic relationship with his older brother; I don’t like this dynamic. He’s afraid of him, and there’s physical violence in their relationship — that’s definitely an unhealthy dynamic. It’s a shame that Duan Heng will remain single; I like him more.]]></description>
-      <translator>CannibalTurtle</translator>
-      <short_code>EC</short_code>
-      <featuredImage url="https://i.imgur.com/hrscn54.jpeg"/>
-      <host>Mistmint Haven</host>
-      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
-      <category>SFW</category>
-      <pubDate>Thu, 24 Dec 2026 17:25:05 +0000</pubDate>
-      <guid isPermaLink="false">f3dfe4a4-888b-4233-8dec-f4542f785d4e</guid>
     </item>
   </channel>
 </rss>
