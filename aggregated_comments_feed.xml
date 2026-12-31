@@ -4,7 +4,22 @@
     <title>Aggregated Comments Feed</title>
     <link>https://github.com/Cannibal-Turtle</link>
     <description>Aggregated RSS feed for comments across hosting sites.</description>
-    <lastBuildDate>Thu, 31 Dec 2026 04:01:18 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 04:31:03 +0000</lastBuildDate>
+    <item>
+      <title>[Quick Transmigration] The Delicate Little Beauty Keeps Getting Caught</title>
+      <chapter>Chapter 136</chapter>
+      <link>https://www.mistminthaven.com/novels/quick-transmigration-the-delicate-little-beauty-keeps-getting-caught/arc-4-reborn-villain-gong-powerless-noble-young-master-shou-chapter-136</link>
+      <dc:creator><![CDATA[omsimnidaaa]]></dc:creator>
+      <description><![CDATA[Yuyu is a law abiding citizen]]></description>
+      <translator>CannibalTurtle</translator>
+      <short_code>TDLBKGC</short_code>
+      <featuredImage url="https://i.imgur.com/vqvVVz9.png"/>
+      <host>Mistmint Haven</host>
+      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
+      <category>SFW</category>
+      <pubDate>Thu, 31 Dec 2026 04:04:05 +0000</pubDate>
+      <guid isPermaLink="false">8fb2a9fd-32a3-4e7e-becf-58c3433b7614</guid>
+    </item>
     <item>
       <title>[Quick Transmigration] The Delicate Little Beauty Keeps Getting Caught</title>
       <chapter>Chapter Bonus</chapter>
@@ -148,23 +163,6 @@
       <category>SFW</category>
       <pubDate>Wed, 30 Dec 2026 13:28:56 +0000</pubDate>
       <guid isPermaLink="false">317eba6e-299e-48da-b8e8-b63cbe236f01</guid>
-    </item>
-    <item>
-      <title>Whose Simping Male Supporting Character Is Being Held and Kissed by the Male Lead?</title>
-      <chapter>Chapter 20</chapter>
-      <link>https://www.mistminthaven.com/novels/whose-simping-male-supporting-character-is-being-held-and-kissed-by-the-male-lead/chapter-20</link>
-      <dc:creator><![CDATA[Oracle]]></dc:creator>
-      <description><![CDATA[Yeah]]></description>
-      <commentImage url="https://cdn.discordapp.com/emojis/1514344170746286160.webp?size=128&amp;quality=lossless"/>
-      <reply_chain><![CDATA[ᯓ✿ In reply to Dahliya]]></reply_chain>
-      <translator>CannibalTurtle</translator>
-      <short_code>WSMSC</short_code>
-      <featuredImage url="https://i.imgur.com/BVyD5c9.jpeg"/>
-      <host>Mistmint Haven</host>
-      <hostLogo url="https://www.mistminthaven.com/images/mascot_mistmint.png"/>
-      <category>SFW</category>
-      <pubDate>Wed, 30 Dec 2026 12:38:14 +0000</pubDate>
-      <guid isPermaLink="false">68be7a01-16cb-4fb6-9cb9-25ee12abb46a</guid>
     </item>
   </channel>
 </rss>
