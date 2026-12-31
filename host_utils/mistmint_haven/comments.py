@@ -1611,7 +1611,14 @@ def load_comments_mistmint(comments_api_url: str):
     if source == "trans":
         print("[mistmint] comments_source=trans")
         diag_ok("comments-source", source="trans")
-        return load_comments_mistmint_trans(comments_api_url)
+        try:
+            return load_comments_mistmint_trans(comments_api_url)
+        except RuntimeError as e:
+            if "AUTH_ERROR" in str(e) and "unauthorized" in str(e).lower():
+                from .renewal import renew
+                if renew():
+                    return load_comments_mistmint_trans(comments_api_url)
+            raise
 
     # auto mode
     print("[mistmint] comments_source=auto; trying trans first")
@@ -1626,6 +1633,10 @@ def load_comments_mistmint(comments_api_url: str):
         if "AUTH_ERROR" not in msg:
             raise
 
+        if "unauthorized" in msg.lower():
+            from .renewal import renew
+            if renew():
+                return load_comments_mistmint_trans(comments_api_url, resolved_label="auto")
         diag_fail("comments-auto-public-fallback", error=msg)
         print("[mistmint] comments_source=auto resolved=public")
         print("[mistmint] trans/all-comments auth failed; falling back to public per-novel comments")

@@ -52,6 +52,28 @@ def _jwt_expiry_unix(token: str):
 
 
 
+def _host_token_expiry(host: str, token: str):
+    """Use a host's optional expiry parser; otherwise retain generic JWT handling."""
+    try:
+        parser = get_host_utils(host).get("token_expiry")
+        if callable(parser):
+            return parser(token)
+    except Exception:
+        print(f"[token-alert] {host}: custom expiry parser unavailable")
+    return _jwt_expiry_unix(token)
+
+
+def _try_host_token_renewal(host: str):
+    """Hosts without a renewal hook retain the normal manual warning."""
+    try:
+        renew = get_host_utils(host).get("renew_token")
+        if callable(renew):
+            return renew()
+    except Exception:
+        print(f"[token-alert] {host}: renewal unavailable; manual warning retained")
+    return None
+
+
 def _boolish(value):
     if isinstance(value, bool):
         return value
@@ -127,12 +149,15 @@ def maybe_dispatch_token_alerts(threshold_days: int = 1):
         if not token:
             continue
 
-        exp = _jwt_expiry_unix(token)
+        exp = _host_token_expiry(host, token)
         if not exp:
             continue
 
         secs_left = exp - now
         if secs_left > threshold_days * 86400:
+            continue
+
+        if _try_host_token_renewal(host):
             continue
 
         key = f"{host}:{token_secret}:last_exp"
@@ -290,7 +315,7 @@ def main():
         loader = utils.get("load_comments")
 
         # Discover comment URLs at novel level first, then host level fallback.
-        # Deduping prevents host-wide APIs like Mistmint from being fetched once per novel.
+        # Deduping prevents host-wide APIs from being fetched once per novel.
         comment_sources = []
         seen_comment_urls = set()
 
@@ -335,7 +360,7 @@ def main():
                 except Exception:
                     return datetime.datetime.now(datetime.timezone.utc)
             
-            # If host provides a custom comments loader (e.g., Mistmint JSON), use it.
+            # If the host provides a custom comments loader, use it.
             if loader:
                 try:
                     norm_items = loader(comments_url)
@@ -427,7 +452,7 @@ def main():
                                     "X-GitHub-Api-Version": "2022-11-28",
                                 }
 
-                                exp = _jwt_expiry_unix(site_token) if site_token else None
+                                exp = _host_token_expiry(host, site_token) if site_token else None
 
                                 payload = {
                                     "event_type": "token-invalid",

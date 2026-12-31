@@ -63,6 +63,29 @@ style = 5
 label = "Update secret"
 url = "{secret_url}"
 
+[renewed]
+mode = "classic"
+content = "## °ʚ<a:rabbitfrog4:1588231397024207059>ɞ° ⋘ 𝑻𝒐𝒌𝒆𝒏 𝑹𝒆𝒏𝒆𝒘𝒆𝒅 ⋙"
+allowed_mentions = { parse = [] }
+
+[[renewed.embeds]]
+description = """**{host}** token has been automatically renewed.
+│ Token expires {expires_full}.
+│ Time left: **{expires_relative}**.
+│ GitHub secret successfully updated.
+│ No manual action required.
+│
+│ Repo: `{repo_slug}`"""
+color = "57F287"
+
+[renewed.embeds.author]
+name = "{host}"
+icon_url = "{host_logo}"
+icon_url_when = "host_logo"
+
+[renewed.embeds.footer]
+text = "rss-feed • token watcher"
+
 [settings]
 global_mention_role = "admin"
 hide_global_mention = true

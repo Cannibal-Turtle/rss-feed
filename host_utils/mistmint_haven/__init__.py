@@ -10,6 +10,7 @@ from .common import (
     pick_comment_html_default,
 )
 from .client import resolve_chapters_api_url
+from .renewal import expiry as token_expiry, renew as renew_token
 from .free_chapters import scrape_free_chapters_mistmint_async
 from .paid_chapters import (
     scrape_paid_chapters_mistmint_async,
@@ -40,6 +41,8 @@ MISTMINT_UTILS = {
     "extract_chapter": extract_chapter_mistmint,
     "reply_flags_from_raw": _mistmint_reply_flags_from_raw,
     "load_comments": load_comments_mistmint,
+    "token_expiry": token_expiry,
+    "renew_token": renew_token,
     "pick_comment_html": pick_comment_html_default,
 
     # passthroughs to novel_mappings

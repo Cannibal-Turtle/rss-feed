@@ -57,6 +57,9 @@ jobs:
           GITHUB_TOKEN:      ${{ github.token }} 
           GITHUB_REPOSITORY: ${{ github.repository }}
           MISTMINT_COOKIE:   ${{ secrets.MISTMINT_COOKIE }}
+          MISTMINT_EMAIL:    ${{ secrets.MISTMINT_EMAIL }}
+          MISTMINT_PW:       ${{ secrets.MISTMINT_PW }}
+          PAT_GITHUB:        ${{ secrets.PAT_GITHUB }}
         run: python comments.py
 
       - name: Merge NovelUpdates comments (post-merge)

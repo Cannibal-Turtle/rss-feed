@@ -100,7 +100,7 @@ def main() -> None:
         "time_left_text": _human_delta(secs_left),
     }
 
-    variant = "invalid" if event_type == "token-invalid" else "expiring"
+    variant = {"token-invalid": "invalid", "token-renewed": "renewed"}.get(event_type, "expiring")
     discord_payload = to_discord_api_payload(
         render_message("token_alert", ctx, variant=variant)
     )
