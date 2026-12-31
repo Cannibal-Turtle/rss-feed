@@ -51,8 +51,16 @@ jobs:
       - name: Snapshot current comments feed GUIDs
         run: python feed_guid_gate.py snapshot aggregated_comments_feed.xml /tmp/comments_guids_before.txt
 
+      - name: Restore host cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/host-cache
+          key: comments-host-cache-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: comments-host-cache-v1-
+
       - name: Run Comments Feed Generator (also checks token)
         env:
+          HOST_CACHE_DIR: ${{ runner.temp }}/host-cache
           # needed by comments.py for repo dispatch
           GITHUB_TOKEN:      ${{ github.token }} 
           GITHUB_REPOSITORY: ${{ github.repository }}

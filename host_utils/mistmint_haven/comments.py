@@ -3,7 +3,7 @@ from .common import *
 from .client import MistmintClient, _http_get_json, _mistmint_headers
 from bs4 import BeautifulSoup
 from pathlib import Path
-from urllib.parse import urlencode, parse_qsl, urlunparse
+from urllib.parse import urlencode, parse_qsl, urlunparse, urljoin
 import email.utils
 import xml.etree.ElementTree as ET
 import asyncio
@@ -209,7 +209,12 @@ def _raw_dashboard_comment_key(obj: dict, pick_func):
     novel_title = pick_func(obj, "novel", "novelTitle", "title").strip()
     author = _user_str(obj.get("user") or pick_func(obj, "author", "username", "name", "displayName"))
     body_raw = (pick_func(obj, "content", "body", "text", "message") or "").strip()
-    body, _image = split_mistmint_sticker_image(body_raw)
+    body, _image = split_mistmint_sticker_image(
+        body_raw, MistmintClient.build_url(
+            pick_func(obj, "novelSlug", "novel_slug") or "",
+            pick_func(obj, "chapterSlug", "chapter_slug") or "",
+        ) if pick_func(obj, "novelSlug", "novel_slug") else "",
+    )
     posted_at = pick_func(obj, "postedAt", "createdAt", "created_at", "date", "timestamp")
     chapter = normalize_mistmint_chapter_label(pick_func(obj, "chapter", "chapterLabel", "chapterTitle"))
     return _comment_identity_key(
@@ -364,26 +369,163 @@ def _fetch_homepage_comments_for_target(novel_id: str, target_dt: datetime.datet
 
 
 # --- Mistmint website sticker text -> comment image URL -----------------------
-# Resolve sticker filenames from comment tokens instead of maintaining a list.
-_MISTMINT_STICKER_TOKEN = re.compile(r":(shirone_[a-z0-9_]+):")
+# Discover the site's actual sticker definitions; never guess an image URL.
+_MISTMINT_STICKER_TOKEN = re.compile(r":([A-Za-z0-9_-]+):")
+_MISTMINT_STICKER_ENTRY = re.compile(
+    r"""(?:["'](?P<quoted>[\w-]+)["']|(?P<bare>[\w-]+))\s*:\s*\{\s*["']?url["']?\s*:\s*["'](?P<url>[^"']+)["']"""
+)
+_MISTMINT_STICKER_CACHE = None
+_MISTMINT_STICKER_REFRESHED = False
+_MISTMINT_STICKER_TTL = 7 * 86400
+_MISTMINT_STICKER_MISS_TTL = 86400
+_MISTMINT_STICKER_UPDATED = 0
+_MISTMINT_STICKER_MISSES = {}
 
-def split_mistmint_sticker_image(text: str):
-    """
-    Returns (clean_text, image_url).
 
-    ':shirone_cool:Re-reading' -> ('Re-reading', cool_url)
-    'Thanks :shirone_lol:'     -> ('Thanks', lol_url)
-    ':shirone_sad:'            -> ('Sticker comment', sad_url)
-    """
+def _mistmint_sticker_cache_path():
+    path = os.environ.get("HOST_CACHE_DIR")
+    return Path(path) / "mistmint_haven" / "stickers.json" if path else None
+
+
+def _load_mistmint_stickers():
+    global _MISTMINT_STICKER_CACHE, _MISTMINT_STICKER_UPDATED, _MISTMINT_STICKER_MISSES
+    if _MISTMINT_STICKER_CACHE is not None:
+        return
+    _MISTMINT_STICKER_CACHE = {}
+    path = _mistmint_sticker_cache_path()
+    if path is None:
+        return
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return
+        stickers = data.get("stickers", {})
+        misses = data.get("misses", {})
+        if not isinstance(stickers, dict) or not isinstance(misses, dict):
+            return
+        _MISTMINT_STICKER_CACHE = {
+            k: v for k, v in stickers.items()
+            if isinstance(v, str) and urlparse(v).scheme in ("http", "https")
+            and "/images/stickers/" in urlparse(v).path
+        }
+        _MISTMINT_STICKER_UPDATED = float(data.get("updated", 0))
+        _MISTMINT_STICKER_MISSES = {
+            k: v for k, v in misses.items() if isinstance(v, (int, float))
+            and 0 <= time.time() - v < _MISTMINT_STICKER_MISS_TTL
+        }
+    except (OSError, ValueError, TypeError):
+        pass
+
+
+def _save_mistmint_stickers():
+    path = _mistmint_sticker_cache_path()
+    if path is None:
+        return
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps({
+            "stickers": _MISTMINT_STICKER_CACHE,
+            "updated": _MISTMINT_STICKER_UPDATED,
+            "misses": _MISTMINT_STICKER_MISSES,
+        }), encoding="utf-8")
+        tmp.replace(path)
+    except OSError:
+        pass
+
+
+def _mistmint_stickers_from_bundle(source: str) -> dict:
+    stickers = {}
+    for match in _MISTMINT_STICKER_ENTRY.finditer(source):
+        url = urljoin(BASE_APP, match.group("url"))
+        parsed = urlparse(url)
+        if parsed.scheme in ("http", "https") and "/images/stickers/" in parsed.path:
+            stickers[match.group("quoted") or match.group("bare")] = url
+    return stickers
+
+
+def _discover_mistmint_stickers(page_url: str = "") -> dict:
+    global _MISTMINT_STICKER_REFRESHED, _MISTMINT_STICKER_UPDATED
+    _load_mistmint_stickers()
+    if _MISTMINT_STICKER_REFRESHED:
+        return _MISTMINT_STICKER_CACHE
+    # At most one discovery attempt per process, even on failure.
+    _MISTMINT_STICKER_REFRESHED = True
+    novels = HOSTING_SITE_DATA.get("Mistmint Haven", {}).get("novels", {}) or {}
+    pages = [page_url] if page_url else []
+    pages.extend(meta.get("novel_url", "") for meta in novels.values())
+    pages = list(dict.fromkeys(url for url in pages if url))[:3]
+    seen = set()
+    deadline = time.monotonic() + 30
+    headers = {"User-Agent": "Mozilla/5.0"}
+    origin = urlparse(BASE_APP).netloc
+    with requests.Session() as session:
+        def fetch(url):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or urlparse(url).netloc != origin:
+                return ""
+            try:
+                response = session.get(url, headers=headers, timeout=min(5, remaining))
+                response.raise_for_status()
+                return response.text
+            except requests.RequestException:
+                return ""
+
+        for page in pages:
+            html = fetch(page)
+            if not html:
+                continue
+            scripts = BeautifulSoup(html, "html.parser").find_all("script", src=True)
+            # Page-specific chunks tend to be listed last in Next.js HTML.
+            for script in reversed(scripts):
+                url = urljoin(page, script["src"])
+                if url in seen or "/_next/static/" not in urlparse(url).path:
+                    continue
+                seen.add(url)
+                stickers = _mistmint_stickers_from_bundle(fetch(url))
+                if stickers:
+                    _MISTMINT_STICKER_CACHE.clear()
+                    _MISTMINT_STICKER_CACHE.update(stickers)
+                    _MISTMINT_STICKER_UPDATED = time.time()
+                    _MISTMINT_STICKER_MISSES.clear()
+                    _save_mistmint_stickers()
+                    return _MISTMINT_STICKER_CACHE
+                if time.monotonic() >= deadline:
+                    break
+            if time.monotonic() >= deadline:
+                break
+    print("[mistmint/stickers] Catalogue unavailable; preserving comment tokens")
+    return _MISTMINT_STICKER_CACHE
+
+
+def split_mistmint_sticker_image(text: str, page_url: str = ""):
+    """Return (clean_text, image_url), preserving unknown sticker tokens."""
     clean_text = text or ""
     image_url = ""
-
-    # Keep the existing single-image output and alphabetical selection order.
     matches = list(_MISTMINT_STICKER_TOKEN.finditer(clean_text))
     if matches:
-        match = min(matches, key=lambda item: item.group(1))
-        image_url = f"{BASE_APP}/images/stickers/{match.group(1)}.png"
-        clean_text = clean_text.replace(match.group(0), "", 1).strip()
+        _load_mistmint_stickers()
+        stickers = _MISTMINT_STICKER_CACHE
+        now = time.time()
+        names = {match.group(1) for match in matches}
+        unknown = names - stickers.keys()
+        retry_unknown = any(now - _MISTMINT_STICKER_MISSES.get(name, 0)
+                            >= _MISTMINT_STICKER_MISS_TTL for name in unknown)
+        if retry_unknown or (stickers and now - _MISTMINT_STICKER_UPDATED >= _MISTMINT_STICKER_TTL):
+            stickers = _discover_mistmint_stickers(page_url)
+        # Suppress repeated scans for ordinary colon tokens, but retry later.
+        if _MISTMINT_STICKER_REFRESHED:
+            new_misses = {name: now for name in names - stickers.keys()
+                          if name not in _MISTMINT_STICKER_MISSES}
+            if new_misses:
+                _MISTMINT_STICKER_MISSES.update(new_misses)
+                _save_mistmint_stickers()
+        known = [match for match in matches if match.group(1) in stickers]
+        if known:
+            # Preserve the existing single-image output and alphabetical order.
+            match = min(known, key=lambda item: item.group(1))
+            image_url = stickers[match.group(1)]
+            clean_text = clean_text.replace(match.group(0), "", 1).strip()
 
     if image_url and not clean_text:
         clean_text = "Sticker comment"
@@ -1134,7 +1276,9 @@ def _public_comment_item(
         or ""
     ).strip()
 
-    body, comment_image_url = split_mistmint_sticker_image(body_raw)
+    body, comment_image_url = split_mistmint_sticker_image(
+        body_raw, MistmintClient.build_url(novel_slug, _public_pick(obj, "chapterSlug", "chapter_slug")) if novel_slug else "",
+    )
 
     posted_at = _public_pick(
         obj,
@@ -1537,7 +1681,9 @@ def load_comments_mistmint_trans(comments_api_url: str, resolved_label: str = ""
                 reply_to = prev_author
                 diag_ok("reply-ui-style", child=author, parent=prev_author)
 
-        body, comment_image_url = split_mistmint_sticker_image(body_raw)
+        body, comment_image_url = split_mistmint_sticker_image(
+            body_raw, client.build_url(novel_slug, chapter_slug) if novel_slug else "",
+        )
 
         # --- Derive canonical IDs robustly (homepage-friendly) ---
         def _pick(d, *keys):
