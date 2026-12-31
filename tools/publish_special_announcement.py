@@ -1005,8 +1005,29 @@ def main() -> None:
             suppress_mentions=suppress_mentions,
         )
 
-        msg = post_message(channel_id, payload, banner_file=banner_file)
-        print(f"Posted special announcement to {target_label(target)} ({channel_id}): message {msg.get('id')}")
+        try:
+            msg = post_message(channel_id, payload, banner_file=banner_file)
+            print(f"Posted special announcement to {target_label(target)} ({channel_id}): message {msg.get('id')}")
+
+        except requests.exceptions.HTTPError as e:
+            response = e.response
+
+            if (
+                mode == "publish"
+                and channel_id != NEWS_CHANNEL_ID
+                and response is not None
+                and response.status_code == 404
+            ):
+                try:
+                    error_code = response.json().get("code")
+                except ValueError:
+                    error_code = None
+
+                if error_code == 10003:
+                    print(f"::warning::Skipping unavailable Discord channel/thread {channel_id}. Check the thread mapping.")
+                    continue
+
+            raise
 
     if mode == "preview":
         print("Preview only. Nothing committed or edited.")

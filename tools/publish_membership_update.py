@@ -1027,8 +1027,24 @@ def main():
             suppress_mentions=suppress_mentions,
         )
 
-        msg = post_message(channel_id, payload, banner_file=banner_file)
-        print(f"Posted membership update to {target_label(target)} ({channel_id}): message {msg.get('id')}")
+        try:
+            msg = post_message(channel_id, payload, banner_file=banner_file)
+            print(f"Posted membership update to {target_label(target)} ({channel_id}): message {msg.get('id')}")
+
+        except requests.exceptions.HTTPError as e:
+            response = e.response
+
+            if (
+                mode == "publish"
+                and channel_id != NEWS_CHANNEL_ID
+                and response is not None
+                and response.status_code == 404
+                and response.json().get("code") == 10003
+            ):
+                print(f"::warning::Skipping unavailable Discord channel/thread {channel_id}. Check the thread mapping.")
+                continue
+
+            raise
 
     if mode == "publish":
         mark_short_code_as_membership(short_code)

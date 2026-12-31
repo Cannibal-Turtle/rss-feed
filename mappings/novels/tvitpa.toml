@@ -13,7 +13,7 @@ start_date = "31/8/2024"
 has_free = true
 has_paid = true
 is_nsfw = false
-is_membership = false
+is_membership = true
 
 discord_color = "#f8d8c9"
 
