@@ -364,23 +364,8 @@ def _fetch_homepage_comments_for_target(novel_id: str, target_dt: datetime.datet
 
 
 # --- Mistmint website sticker text -> comment image URL -----------------------
-MISTMINT_STICKER_IMAGES = {
-    ":shirone_banned:": "https://www.mistminthaven.com/images/stickers/shirone_banned.png",
-    ":shirone_candy:": "https://www.mistminthaven.com/images/stickers/shirone_candy.png",
-    ":shirone_cool:": "https://www.mistminthaven.com/images/stickers/shirone_cool.png",
-    ":shirone_dizzy:": "https://www.mistminthaven.com/images/stickers/shirone_dizzy.png",
-    ":shirone_flower:": "https://www.mistminthaven.com/images/stickers/shirone_flower.png",
-    ":shirone_girlfailure:": "https://www.mistminthaven.com/images/stickers/shirone_girlfailure.png",
-    ":shirone_heart:": "https://www.mistminthaven.com/images/stickers/shirone_heart.png",
-    ":shirone_hi:": "https://www.mistminthaven.com/images/stickers/shirone_hi.png",
-    ":shirone_hmm:": "https://www.mistminthaven.com/images/stickers/shirone_hmm.png",
-    ":shirone_lol:": "https://www.mistminthaven.com/images/stickers/shirone_lol.png",
-    ":shirone_pop:": "https://www.mistminthaven.com/images/stickers/shirone_pop.png",
-    ":shirone_pout:": "https://www.mistminthaven.com/images/stickers/shirone_pout.png",
-    ":shirone_sad:": "https://www.mistminthaven.com/images/stickers/shirone_sad.png",
-    ":shirone_sigh:": "https://www.mistminthaven.com/images/stickers/shirone_sigh.png",
-    ":shirone_sleep:": "https://www.mistminthaven.com/images/stickers/shirone_sleep.png",
-}
+# Resolve sticker filenames from comment tokens instead of maintaining a list.
+_MISTMINT_STICKER_TOKEN = re.compile(r":(shirone_[a-z0-9_]+):")
 
 def split_mistmint_sticker_image(text: str):
     """
@@ -393,11 +378,12 @@ def split_mistmint_sticker_image(text: str):
     clean_text = text or ""
     image_url = ""
 
-    for sticker_code, url in MISTMINT_STICKER_IMAGES.items():
-        if sticker_code in clean_text:
-            image_url = url
-            clean_text = clean_text.replace(sticker_code, "", 1).strip()
-            break
+    # Keep the existing single-image output and alphabetical selection order.
+    matches = list(_MISTMINT_STICKER_TOKEN.finditer(clean_text))
+    if matches:
+        match = min(matches, key=lambda item: item.group(1))
+        image_url = f"{BASE_APP}/images/stickers/{match.group(1)}.png"
+        clean_text = clean_text.replace(match.group(0), "", 1).strip()
 
     if image_url and not clean_text:
         clean_text = "Sticker comment"
