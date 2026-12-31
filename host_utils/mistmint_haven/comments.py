@@ -365,16 +365,21 @@ def _fetch_homepage_comments_for_target(novel_id: str, target_dt: datetime.datet
 
 # --- Mistmint website sticker text -> comment image URL -----------------------
 MISTMINT_STICKER_IMAGES = {
-    ":shirone_banned:": "https://cdn.discordapp.com/emojis/1514344193378619392.webp?size=128&quality=lossless",
-    ":shirone_cool:": "https://cdn.discordapp.com/emojis/1514344190371430562.webp?size=128&quality=lossless",
-    ":shirone_flower:": "https://cdn.discordapp.com/emojis/1514344187862978611.webp?size=128&quality=lossless",
-    ":shirone_girlfailure:": "https://cdn.discordapp.com/emojis/1514344185585733723.webp?size=128&quality=lossless",
-    ":shirone_heart:": "https://cdn.discordapp.com/emojis/1514344183475732520.webp?size=128&quality=lossless",
-    ":shirone_hi:": "https://cdn.discordapp.com/emojis/1514344180418084924.webp?size=128&quality=lossless",
-    ":shirone_hmm:": "https://cdn.discordapp.com/emojis/1514344178207952946.webp?size=128&quality=lossless",
-    ":shirone_lol:": "https://cdn.discordapp.com/emojis/1514344176026648646.webp?size=128&quality=lossless",
-    ":shirone_pout:": "https://cdn.discordapp.com/emojis/1514344173350944949.webp?size=128&quality=lossless",
-    ":shirone_sad:": "https://cdn.discordapp.com/emojis/1514344170746286160.webp?size=128&quality=lossless",
+    ":shirone_banned:": "https://www.mistminthaven.com/images/stickers/shirone_banned.png",
+    ":shirone_candy:": "https://www.mistminthaven.com/images/stickers/shirone_candy.png",
+    ":shirone_cool:": "https://www.mistminthaven.com/images/stickers/shirone_cool.png",
+    ":shirone_dizzy:": "https://www.mistminthaven.com/images/stickers/shirone_dizzy.png",
+    ":shirone_flower:": "https://www.mistminthaven.com/images/stickers/shirone_flower.png",
+    ":shirone_girlfailure:": "https://www.mistminthaven.com/images/stickers/shirone_girlfailure.png",
+    ":shirone_heart:": "https://www.mistminthaven.com/images/stickers/shirone_heart.png",
+    ":shirone_hi:": "https://www.mistminthaven.com/images/stickers/shirone_hi.png",
+    ":shirone_hmm:": "https://www.mistminthaven.com/images/stickers/shirone_hmm.png",
+    ":shirone_lol:": "https://www.mistminthaven.com/images/stickers/shirone_lol.png",
+    ":shirone_pop:": "https://www.mistminthaven.com/images/stickers/shirone_pop.png",
+    ":shirone_pout:": "https://www.mistminthaven.com/images/stickers/shirone_pout.png",
+    ":shirone_sad:": "https://www.mistminthaven.com/images/stickers/shirone_sad.png",
+    ":shirone_sigh:": "https://www.mistminthaven.com/images/stickers/shirone_sigh.png",
+    ":shirone_sleep:": "https://www.mistminthaven.com/images/stickers/shirone_sleep.png",
 }
 
 def split_mistmint_sticker_image(text: str):
