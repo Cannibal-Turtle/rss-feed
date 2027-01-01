@@ -664,7 +664,7 @@ The Mistmint implementation is split into:
 | `comments.py` | Comments, replies, sticker/comment link logic |
 | `__init__.py` | Assembles `MISTMINT_UTILS` |
 
-The host registry should lazy-load hosts so one host does not require another host’s dependencies at import time.
+The registry discovers explicit `HOST_ADAPTER` declarations once per process without importing host modules. It lazy-loads only the adapters requested by the generators. Ordinary helpers (including the standalone NovelUpdates comments integration) are not registered.
 
 ---
 
@@ -1687,13 +1687,31 @@ Manual fallback:
    host_utils/
    ```
 
-5. Register the host in:
+5. In the new adapter module (or its package `__init__.py`), declare its name and utility dictionary:
 
-   ```text
-   host_utils/__init__.py
+   ```python
+   HOST_ADAPTER = ("New Host", "HOST_UTILS")
+
+   HOST_UTILS = {
+       "split_title": split_title,
+       # Add existing interface hooks for the sources this host supports.
+   }
    ```
 
-6. Make sure feed generators can load the host utils.
+   Define the functions before assembling the dictionary. Use a literal tuple
+   for `HOST_ADAPTER`; its first value must match the host TOML's `name`.
+   Existing adapters may keep their named utility dictionaries.
+   No edit to `host_utils/__init__.py` is necessary.
+
+6. Make sure feed generators can load the host utils:
+
+   ```bash
+   python -c "from host_utils import get_host_utils; print(get_host_utils('New Host').keys())"
+   ```
+
+   The registry discovers adapters, not website APIs: implement the required
+   hooks for the source modes you enable. A host is activated for the feed
+   generators by its host and novel mappings, not merely by discovery.
 
 7. Add any required token/cookie secret name in the host TOML.
 

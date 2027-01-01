@@ -568,6 +568,8 @@ if not getattr(feedparser, "_dh_link_bridge_installed", False):
 # DISPATCH TABLE
 # =============================================================================
 
+HOST_ADAPTER = ("Dragonholic", "DRAGONHOLIC_UTILS")
+
 DRAGONHOLIC_UTILS = {
     # Free/public feed
     "split_title": split_title_dragonholic,

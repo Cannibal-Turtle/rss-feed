@@ -298,6 +298,8 @@ def chapter_num(chapter: str):
 async def scrape_paid_chapters_async(session, novel_url, host):
     return [], ""  # no paid items yet
 
+HOST_ADAPTER = ("Tales in the Valley", "TALES_IN_THE_VALLEY_UTILS")
+
 TALES_IN_THE_VALLEY_UTILS = {
     "split_title": split_title_titv,
     "extract_volume": extract_volume_titv,

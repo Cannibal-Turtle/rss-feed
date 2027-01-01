@@ -23,6 +23,8 @@ from .comments import (
     load_comments_mistmint,
 )
 
+HOST_ADAPTER = ("Mistmint Haven", "MISTMINT_UTILS")
+
 MISTMINT_UTILS = {
     # Free/public feed
     "split_title": split_title_mistmint,
